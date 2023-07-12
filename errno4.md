@@ -455,6 +455,14 @@ c700e1f6acab  curvebs  client-host3  52554173a54f  Up 36 hours  {"user":"curve",
 
 **如何解决：** 用户需要通过 `docker logs` 命令查看该主机上 target 守护进程容器的相关日志来排查问题，target 守护进程的容器名为 `curvebs-target-deamon`
 
+## 420009
+
+**类别：** [通用逻辑][common-logic]、[CurveBS 客户端相关][curvebs-client-logic]
+
+**描述：** 因为客户端认证失败导致创建卷失败
+
+**如何解决：** 查看`client.yaml`文件中auth.client.enable是否已打开，并且填写正确的`auth.client.key`和`auth.client.id`
+
 ## 430000
 
 **类别：** [通用逻辑][common-logic]、[CurveFS 客户端相关][curvefs-client-logic]
