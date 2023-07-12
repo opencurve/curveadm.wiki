@@ -748,6 +748,39 @@ metaserver_services:
 ...
 ```
 
+## 504000
+
+**类别：** [预检][precheck]、[拓扑文件预检项][topology-precheck]
+
+**描述：** 认证功能已经打开，但是`auth.server.key`没有设置
+
+**如何解决：** 当认证功能打开的时候，需要在mds.service下设置`auth.server.key`，并且`auth.server.key`长度需为16位的字符串
+
+## 504001
+
+**类别：** [预检][precheck]、[拓扑文件预检项][topology-precheck]
+
+**描述：** 认证功能已经打开，但是`auth.key.current`没有设置
+
+**如何解决：** 当认证功能打开的时候，需要在所有的service下设置`auth.key.current`，并且`auth.key.current`长度需为16位的字符串
+
+## 504002
+
+**类别：** [预检][precheck]、[拓扑文件预检项][topology-precheck]
+
+**描述：** 认证功能已经打开，但是`auth.server.key`的长度不等于16位
+
+**如何解决：** 当认证功能打开的时候，需要在mds.service下设置`auth.server.key`，并且`auth.server.key`长度需为16位的字符串
+
+## 504003
+
+**类别：** [预检][precheck]、[拓扑文件预检项][topology-precheck]
+
+**描述：** 认证功能已经打开，但是`auth.key.current`的长度不等于16位
+
+**如何解决：** 当认证功能打开的时候，需要在所有的service下设置`auth.key.current`，并且`auth.key.current`长度需为16位的字符串
+
+
 ## 510000
 
 **类别：** [预检][precheck]、[SSH 预检项][ssh-precheck]
