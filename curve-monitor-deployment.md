@@ -33,8 +33,8 @@ node_exporter:
   container_image: prom/node-exporter:latest
   listen_port: 9100
 
-# 该容器提供监控面板等配置，不设置则默认使用当前集群的镜像
-container_image: opencurvedocker/curvebs:v1.2.6
+# 该容器提供监控面板等配置，不设置则默认使用当前集群的镜像，如需修改则在此指定
+# container_image: quay.io/opencurve/curve/curvebs:v1.2.7-beta2_872d38c
 
 host: server-host  # 监控部署的机器
 

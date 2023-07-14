@@ -50,6 +50,8 @@ config:
 ---
 Curve 控制台完整依赖部署的路径：
 
+**注意**：由于控制台功能依赖curvebs新增的部分接口，目前支持的版本为1.2.7，部署curvebs集群时可使用镜像：quay.io/opencurve/curve/curvebs:v1.2.7-beta2_872d38c
+
 1. [部署curvebs集群](curvebs-cluster-deployment) -> [部署monitor](curve-monitor-deployment) -> [启动curveadm http service](curveadm-http-service) -> 部署website
 
 2. [启动curveadm http service](curveadm-http-service) -> 部署website -> website中部署集群 -> [部署monitor](curve-monitor-deployment) -> curveadm website restart
@@ -91,4 +93,4 @@ curveadm website start
 curveadm website clean
 ```
 
-部署成功后，即可以访问控制台服务（`https://ip:port` ip为部署控制台服务机器的ip，port为配置文件中配置的监听端口）来部署管理 Curve 集群
+部署成功后，即可以访问控制台服务（`https://ip:port` ip为部署控制台服务机器的ip，port为配置文件中配置的监听端口）来部署管理 Curve 集群。系统默认包含一个管理员用户，用户名：admin 密码：curve，登录后可选择进行密码修改和新增用户。

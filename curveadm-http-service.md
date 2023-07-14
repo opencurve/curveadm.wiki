@@ -36,6 +36,25 @@ CurveAdm HTTP Service
 如何使用
 ---
 
+目前release版本并不支持该功能，可升级到dev版本进行体验（升级前可先备份下当前curveadm）:
+
+```shell
+CURVEADM_VERSION=curve-dashboard curveadm -u
+```
+
+补充http服务配置：
+
+```shell
+vim ~/.curveadm/http/conf/pigeon.yaml
+```
+
+```yaml
+servers:
+  - name: curveadm
+    log_level: info
+    listen: :11000
+```
+
 具体使用命令可以通过下面的命令查看：
 
 ```shell
