@@ -139,7 +139,7 @@ data_dir: /data/curvefs
 $ curveadm mount <curvefs-name> <mount-point> --host <host> -c client.yaml
 ```
 
-* `<curvefs-name>`: 文件系统名，用户可自行定义
+* `<curvefs-name>`: 文件系统名，用户可自行定义, 但必须为**小写字母、数字、连字符组合**，即满足正则表达式 `^([a-z0-9]+\\-?)+$`
 * `<mount-point>`: 挂载路径，用户可自行定义，但必须为**绝对路径**
 * `--host`: 将卷挂载到指定主机，用户可自行选择，请确保该主机已被导入
 
@@ -160,9 +160,9 @@ Get Client Status: [OK]
 
 Id            Kind     Host          Container Id  Status       Aux Info
 --            ----     ----          ------------  ------       --------
-462d538778ad  curvefs  client-host1  dfa00fd01ae8  Up 36 hours  {"fsname":"/test1","mount_point":"/mnt/test1"}
-c0d56cfaad14  curvefs  client-host2  c1301eff2af0  Up 36 hours  {"fsname":"/test2","mount_point":"/mnt/test2"}
-d700e1f6acab  curvefs  client-host3  62554173a54f  Up 36 hours  {"fsname":"/test3","mount_point":"/mnt/test3"}
+462d538778ad  curvefs  client-host1  dfa00fd01ae8  Up 36 hours  {"fsname":"test1","mount_point":"/mnt/test1"}
+c0d56cfaad14  curvefs  client-host2  c1301eff2af0  Up 36 hours  {"fsname":"test2","mount_point":"/mnt/test2"}
+d700e1f6acab  curvefs  client-host3  62554173a54f  Up 36 hours  {"fsname":"test3","mount_point":"/mnt/test3"}
 ```
 
 > 📢 **注意：**
@@ -171,7 +171,7 @@ d700e1f6acab  curvefs  client-host3  62554173a54f  Up 36 hours  {"fsname":"/test
 
 ### 示例
 ```shell
-$ curveadm mount /test /mnt/test --host client-host -c client.yaml
+$ curveadm mount test /mnt/test --host client-host -c client.yaml
 ```
 
 其他：卸载文件系统
