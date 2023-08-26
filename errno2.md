@@ -213,14 +213,14 @@ $ curveadm map curve:volume --host client-host --create   # 错误，volume 不�
 
 **类别：** [命令行选项][command-options]、[CurveBS 客户端选项][curvebs-client-options]
 
-**描述：** 卷大小必须以 `GB` 为结尾
+**描述：** 卷大小必须以 `GiB` 为结尾
 
-**如何解决：** 目前 CurveBS 的卷大小必须以 `GB` 为结尾，如 `10GB`、`1024GB`，详见[映射 CurveBS 卷][map]
+**如何解决：** 目前 CurveBS 的卷大小必须以 `GB` 为结尾，如 `10GiB`、`1024GiB`，详见[映射 CurveBS 卷][map]
 
 示例：
 
 ```shell
-$ curveadm map curve:/volume --host client-host --create --size 10GB  # 正确，10GB 为有效卷大小
+$ curveadm map curve:/volume --host client-host --create --size 10GiB  # 正确，10GiB 为有效卷大小
 $ curveadm map curve:/volume --host client-host --create --size 10    # 错误，10 为无效卷大小
 ```
 
