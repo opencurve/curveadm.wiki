@@ -186,6 +186,11 @@ snapshotclone_services:
     - host: ${machine3}
 ```
 
+
+> :bulb: **提醒：**
+>
+> 如果你在第6步执行之后修改了拓扑文件，则需要执行`curveadm config commit topology.yaml`命令才能使新的配置生效。
+
 第 6 步：添加集群并切换集群
 ---
 
