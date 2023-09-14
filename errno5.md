@@ -864,7 +864,7 @@ timeout = 10
 
 **描述：** 当前内核版本不支持 `renameat()` 接口
 
-**如何解决：** 用户可将 chunkserver 中的 `fs.enable_renameat2` 配置项设置成 `false`，提交拓扑文件后重新执行预检即可
+**如何解决：** 用户可将 chunkserver 中的 `fs.enable_renameat2` 配置项设置成 `false`，执行`curveadm config commit topology.yaml`提交拓扑文件后重新执行预检即可
 
 示例：
 
