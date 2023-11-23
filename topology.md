@@ -275,7 +275,7 @@ CurveBS 集群拓扑文件由以下 5 个区块组成：
 ```yaml
 kind: curvebs
 global:
-  container_image: opencurvedocker/curvebs:v1.2.6
+  container_image: quay.io/opencurve/curve/curvebs:latest
   log_dir: ${home}/logs/${service_role}${service_replicas_sequence}
   data_dir: ${home}/data/${service_role}${service_replicas_sequence}
   s3.ak: <>
@@ -356,7 +356,7 @@ snapshotclone_services:
 | 配置项                  | 是否必填 | 默认值                       | 说明                                                                                                                                                                                                                 |
 | :---                    | :---     | :---                         | :---                                                                                                                                                                                                                 |
 | kind                    | Y        |                              | 拓扑文件类型。必须为 `curvebs`                                                                                                                                                                                       |
-| container_image         |          | opencurvedocker/curvebs:v1.2 | 容器镜像。默认值为我们最新稳定版本，你也可以访问 [CurveBS 公共 docker 仓库][curvebs-dockerhub]自行选择                                                                                                               |
+| container_image         |          | quay.io/opencurve/curve/curvebs:latest | 容器镜像。默认值为我们最新稳定版本，你也可以访问 [CurveBS 公共 quay.io 仓库][curvebs-quay]自行选择                                                                                                               |
 | report_usage            |          | true                         | 是否匿名上报用户集群使用量。开启该选项后，curveadm 会匿名上报用户集群 UUID 以及集群使用量，来帮助 curve 团队更好地了解用户及改进服务                                                                                 |
 | log_dir                 |          |                              | 保存服务日志的目录。如果不配置该选项，日志默认保存在容器内的指定目录，一旦容器被清理，日志将会随之删除                                                                                                               |
 | data_dir                | Y        |                              | 保存服务数据的目录。如果不配置该选项，数据默认保存在容器内的指定目录，一旦容器被清理，数据将会随之丢失。特别地，针对 chunkserver 服务，请将数据目录配置为 chunkfile pool 目录，详见[格式化磁盘][curvebs-format-disk] |
@@ -503,6 +503,7 @@ metaserver_services:
 [curvebs-stand-alone-topology]: https://github.com/opencurve/curveadm/blob/master/configs/bs/stand-alone/topology.yaml
 [curvebs-cluster-topology]: https://github.com/opencurve/curveadm/blob/master/configs/bs/cluster/topology.yaml
 [curvebs-dockerhub]: https://hub.docker.com/repository/docker/opencurvedocker/curvebs
+[curvebs-quayio]: https://quay.io/repository/opencurve/curve/curvebs
 [curvebs-format-disk]: https://github.com/opencurve/curveadm/wiki/curvebs-cluster-deployment#第-3-步格式化磁盘
 [curvebs-etcd-conf]: https://github.com/opencurve/curve/blob/master/conf/etcd.conf
 [curvebs-mds-conf]: https://github.com/opencurve/curve/blob/master/conf/mds.conf
@@ -511,6 +512,7 @@ metaserver_services:
 [curvefs-stand-alone-topology]: https://github.com/opencurve/curveadm/blob/master/configs/fs/stand-alone/topology.yaml
 [curvefs-cluster-topology]: https://github.com/opencurve/curveadm/blob/master/configs/fs/cluster/topology.yaml
 [curvefs-dockerhub]: https://hub.docker.com/repository/docker/opencurvedocker/curvefs
+[curvefs-quayio]: https://quay.io/repository/opencurve/curve/curvefs
 [curvefs-etcd-conf]: https://github.com/opencurve/curve/blob/master/curvefs/conf/etcd.conf
 [curvefs-mds-conf]: https://github.com/opencurve/curve/blob/master/curvefs/conf/mds.conf
 [curvefs-metaserver-conf]: https://github.com/opencurve/curve/blob/master/curvefs/conf/metaserver.conf
