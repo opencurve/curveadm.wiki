@@ -68,7 +68,7 @@ $ vim format.yaml
 ```
 
 ```yaml
-container_image: opencurvedocker/curvebs:v1.2
+container_image: quay.io/opencurve/curve/curvebs:latest
 host:
   - server-host1
   - server-host2
@@ -126,7 +126,7 @@ $ vim topology.yaml
 ```yaml
 kind: curvebs
 global:
-  container_image: opencurvedocker/curvebs:v1.2
+  container_image: quay.io/opencurve/curve/curvebs:latest
   log_dir: ${home}/logs/${service_role}${service_replica_sequence}
   data_dir: ${home}/data/${service_role}${service_replica_sequence}
   s3.ak: <>
