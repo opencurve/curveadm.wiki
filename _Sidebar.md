@@ -39,7 +39,7 @@
 ===
 * [部署 CurveBS 监控](curvebs-monitor-deployment)
 * [部署 CurveFS 监控](curvefs-monitor-deployment)
-* [部署 Curve 监控（dev版本）](curve-monitor-deployment)
+* [部署 Curve 监控](curve-monitor-deployment)
 
 部署控制台
 ===
