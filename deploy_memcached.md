@@ -58,6 +58,8 @@ hosts:
     labels:
       - memcached
     envs:
+      - SUDO_ALIAS=sudo
+      - ENGINE=docker
       - IMAGE=memcached:1.6.17
       - LISTEN=10.0.1.1
       - PORT=11211
@@ -67,11 +69,16 @@ hosts:
       - EXT_PATH=/mnt/memcachefile/cachefile:1024G
       - EXT_WBUF_SIZE=8 # size in megabytes of page write buffers.
       - EXT_ITEM_AGE=1 # store items idle at least this long (seconds, default: no age limit)
+      - VERBOSE="v" # v:   verbose (print errors/warnings while in event loop)
+                    # vv:  very verbose (also print client commands/responses)
+                    # vvv: extremely verbose (internal state transitions)
   - host: server-host2
     hostname: 10.0.1.2
     labels:
       - memcached
     envs:
+      - SUDO_ALIAS=sudo
+      - ENGINE=docker
       - IMAGE=memcached:1.6.17
       - LISTEN=10.0.1.2
       - PORT=11211
@@ -81,11 +88,16 @@ hosts:
       - EXT_PATH=/mnt/memcachefile/cachefile:1024G
       - EXT_WBUF_SIZE=8 # size in megabytes of page write buffers.
       - EXT_ITEM_AGE=1 # store items idle at least this long (seconds, default: no age limit)
+      - VERBOSE="v" # v:   verbose (print errors/warnings while in event loop)
+                    # vv:  very verbose (also print client commands/responses)
+                    # vvv: extremely verbose (internal state transitions)
   - host: server-host3
     hostname: 10.0.1.3
     labels:
       - memcached
     envs:
+      - SUDO_ALIAS=sudo
+      - ENGINE=docker
       - IMAGE=memcached:1.6.17
       - LISTEN=10.0.1.3
       - PORT=11211
@@ -95,6 +107,9 @@ hosts:
       - EXT_PATH=/mnt/memcachefile/cachefile:1024G
       - EXT_WBUF_SIZE=8 # size in megabytes of page write buffers.
       - EXT_ITEM_AGE=1 # store items idle at least this long (seconds, default: no age limit)
+      - VERBOSE="v" # v:   verbose (print errors/warnings while in event loop)
+                    # vv:  very verbose (also print client commands/responses)
+                    # vvv: extremely verbose (internal state transitions)
 ```
 
 下面介绍一下 `hosts.yaml` 中各个部分的作用。
